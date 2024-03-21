@@ -1,0 +1,10 @@
+{
+  "resources/js/admin.js": {
+    "css": [
+      "assets/admin-DQuVlZSH.css"
+    ],
+    "file": "assets/admin-UjioKdk9.js",
+    "isEntry": true,
+    "src": "resources/js/admin.js"
+  }
+}
