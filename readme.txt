@@ -1,9 +1,9 @@
 === Auto Alt Text ===
 Contributors: valeriomonti
-Tags: alt text, alt tag, openai, azure, seo
+Tags: alt text, alt tag, alt text generation, alt tag generation, alt text AI, alt tag AI
 Requires at least: 6.0
 Tested up to: 6.5
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 Requires PHP: 7.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
