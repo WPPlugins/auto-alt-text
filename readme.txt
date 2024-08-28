@@ -3,7 +3,7 @@ Contributors: valeriomonti
 Tags: alt text, alt tag, openai, azure, seo
 Requires at least: 6.0
 Tested up to: 6.6.1
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 Requires PHP: 7.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
@@ -122,6 +122,9 @@ If you wish to obtain the most accurate description possible of the image, you s
 4. Title of the attachment options page
 
 == Changelog ==
+
+= 2.1.1 =
+Fix missing files from the previous release
 
 = 2.1.0 =
 - Allow users to generate the alt text for each individual image in the media library
