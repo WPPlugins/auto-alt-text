@@ -156,25 +156,22 @@ abstract class OpenAIResponse implements AIProviderInterface, SupportsImageValid
     protected function prepareRequestBody(string $model, string $prompt, string $imageUrl): array
     {
         return [
-            'model' => Constants::AATXT_OPENAI_VISION_MODEL,
-            'messages' => [
+            'model' => $model,
+            'input' => [
                 [
                     'role' => 'user',
                     'content' => [
                         [
-                            "type" => "text",
+                            "type" => "input_text",
                             "text" => $prompt
                         ],
                         [
-                            "type" => "image_url",
-                            "image_url" => [
-                                "url" => $imageUrl
-                            ]
+                            "type" => "input_image",
+                            "image_url" => $imageUrl
                         ]
-                    ]
-                ],
+                    ],
+                ]
             ],
-            'max_tokens' => Constants::AATXT_OPENAI_MAX_TOKENS,
         ];
     }
 }
