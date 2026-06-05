@@ -1,6 +1,6 @@
 {
   "resources/js/admin.js": {
-    "file": "assets/admin-0DUclcbL.js",
+    "file": "assets/admin-SU8PL-aA.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true,
@@ -9,7 +9,7 @@
     ]
   },
   "resources/js/media-library.js": {
-    "file": "assets/media-library-DVnHv2WT.js",
+    "file": "assets/media-library-DIVAlgPy.js",
     "name": "media-library",
     "src": "resources/js/media-library.js",
     "isEntry": true

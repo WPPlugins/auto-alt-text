@@ -4,7 +4,7 @@
 
 namespace AATXT\Vendor\Composer\Autoload;
 
-class ComposerStaticInit8d7d0520bf54ea326392686527adcb77
+class ComposerStaticInitf0a5aec7cdb332c5ea675056d3023319
 {
     public static $files = array (
         '37366d301fd967b985de68f11d4894da' => __DIR__ . '/..' . '/php-di/php-di/src/functions.php',
@@ -145,9 +145,9 @@ class ComposerStaticInit8d7d0520bf54ea326392686527adcb77
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit8d7d0520bf54ea326392686527adcb77::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit8d7d0520bf54ea326392686527adcb77::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit8d7d0520bf54ea326392686527adcb77::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitf0a5aec7cdb332c5ea675056d3023319::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitf0a5aec7cdb332c5ea675056d3023319::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitf0a5aec7cdb332c5ea675056d3023319::$classMap;
 
         }, null, ClassLoader::class);
     }

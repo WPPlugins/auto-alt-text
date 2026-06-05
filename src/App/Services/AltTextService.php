@@ -11,7 +11,6 @@ use AATXT\App\Events\AltTextGenerationFailedEvent;
 use AATXT\App\Events\EventDispatcherInterface;
 use AATXT\App\Exceptions\Anthropic\AnthropicException;
 use AATXT\App\Exceptions\Azure\AzureException;
-use AATXT\App\Exceptions\Gemini\GeminiException;
 use AATXT\App\Exceptions\OpenAI\OpenAIException;
 use AATXT\App\Infrastructure\Repositories\ConfigRepositoryInterface;
 use AATXT\App\Infrastructure\Repositories\ErrorLogRepositoryInterface;
@@ -87,7 +86,6 @@ final class AltTextService
         $this->allowedMimeTypes = [
             Constants::AATXT_OPTION_TYPOLOGY_CHOICE_OPENAI => Constants::AATXT_OPENAI_ALLOWED_MIME_TYPES,
             Constants::AATXT_OPTION_TYPOLOGY_CHOICE_ANTHROPIC => Constants::AATXT_ANTHROPIC_ALLOWED_MIME_TYPES,
-            Constants::AATXT_OPTION_TYPOLOGY_CHOICE_GEMINI => Constants::AATXT_GEMINI_ALLOWED_MIME_TYPES,
             Constants::AATXT_OPTION_TYPOLOGY_CHOICE_AZURE => Constants::AATXT_AZURE_ALLOWED_MIME_TYPES,
         ];
     }
@@ -169,19 +167,20 @@ final class AltTextService
             // Typology not registered in factory
             return '';
         } catch (OpenAIException $e) {
-            $this->handleFailure($attachmentId, 'OpenAI', $e);
+            $this->logError($attachmentId, 'OpenAI', $e->getMessage());
+            $this->dispatchFailureEvent($attachmentId, 'OpenAI', $e);
             return '';
         } catch (AnthropicException $e) {
-            $this->handleFailure($attachmentId, 'Anthropic', $e);
-            return '';
-        } catch (GeminiException $e) {
-            $this->handleFailure($attachmentId, 'Gemini', $e);
+            $this->logError($attachmentId, 'Anthropic', $e->getMessage());
+            $this->dispatchFailureEvent($attachmentId, 'Anthropic', $e);
             return '';
         } catch (AzureException $e) {
-            $this->handleFailure($attachmentId, 'Azure', $e);
+            $this->logError($attachmentId, 'Azure', $e->getMessage());
+            $this->dispatchFailureEvent($attachmentId, 'Azure', $e);
             return '';
         } catch (Exception $e) {
-            $this->handleFailure($attachmentId, 'Unknown', $e);
+            $this->logError($attachmentId, 'Unknown', $e->getMessage());
+            $this->dispatchFailureEvent($attachmentId, 'Unknown', $e);
             return '';
         }
     }
@@ -323,32 +322,15 @@ final class AltTextService
     }
 
     /**
-     * Handle a generation failure, making sure it is persisted exactly once.
-     *
-     * The error is normally logged by the listeners subscribed to
-     * AltTextGenerationFailedEvent (see LogErrorListener). We only write to the
-     * repository ourselves when nothing else did: either because no dispatcher
-     * is configured, or because no subscribed listener marked the event as
-     * handled. Logging here unconditionally would duplicate every row in the
-     * error log.
+     * Dispatch a failure event after alt text generation fails.
      *
      * @param int $imageId WordPress attachment ID
      * @param string $provider Provider name
      * @param Exception $exception The exception that caused the failure
      * @return void
      */
-    private function handleFailure(int $imageId, string $provider, Exception $exception): void
+    private function dispatchFailureEvent(int $imageId, string $provider, Exception $exception): void
     {
-        if ($this->eventDispatcher === null) {
-            $this->logError($imageId, $provider, $exception->getMessage());
-            return;
-        }
-
-        $event = new AltTextGenerationFailedEvent($imageId, $provider, $exception);
-        $this->eventDispatcher->dispatch($event);
-
-        if (!$event->isHandled()) {
-            $this->logError($imageId, $provider, $exception->getMessage());
-        }
+        $this->dispatchEvent(new AltTextGenerationFailedEvent($imageId, $provider, $exception));
     }
 }
