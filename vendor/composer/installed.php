@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'valeriomonti/auto-alt-text',
-        'pretty_version' => 'v2.8.1',
-        'version' => '2.8.1.0',
-        'reference' => '69cac59c2ae13ff22cf92e57c2edd7a7cbc698de',
+        'pretty_version' => 'v3.0.4',
+        'version' => '3.0.4.0',
+        'reference' => '88bfc5090c9191f73424f1b2f3f10963e9d89aea',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -62,9 +62,9 @@
             ),
         ),
         'valeriomonti/auto-alt-text' => array(
-            'pretty_version' => 'v2.8.1',
-            'version' => '2.8.1.0',
-            'reference' => '69cac59c2ae13ff22cf92e57c2edd7a7cbc698de',
+            'pretty_version' => 'v3.0.4',
+            'version' => '3.0.4.0',
+            'reference' => '88bfc5090c9191f73424f1b2f3f10963e9d89aea',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
